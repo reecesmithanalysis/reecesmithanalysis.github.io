@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reece Smith | Football Analyst</title>
+<meta name="description" content="Reece Smith: football analyst specialising in opposition and data analysis. MSc Football Science, PFSA Level 1–3 Performance Analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1215;
+    --panel: #1a1f24;
+    --panel-2: #14181c;
+    --line: #2b3238;
+    --text: #eef2f5;
+    --muted: #9ba6ae;
+    --blue: #7fa7ff;
+    --gold: #39d98a;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Inter", system-ui, sans-serif; font-size: 16px; line-height: 1.6;
+  }
+  h1, h2, h3, .kicker, nav a, .tag, .btn {
+    font-family: "Barlow Condensed", "Inter", sans-serif; letter-spacing: 0.01em;
+  }
+  a { color: var(--blue); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Top bar */
+  .topbar { border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10;
+            background: rgba(15,18,21,0.94); backdrop-filter: blur(6px); }
+  .topbar .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; padding-bottom: 14px; gap: 16px; }
+  .brand { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 22px; color: var(--text); text-decoration: none; }
+  nav { display: flex; gap: 20px; overflow-x: auto; }
+  nav a { color: var(--muted); text-decoration: none; text-transform: uppercase; font-weight: 600; font-size: 16px; letter-spacing: 0.05em; white-space: nowrap; }
+  nav a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { padding: 80px 0 64px; border-bottom: 1px solid var(--line);
+          background: linear-gradient(180deg, #171c20 0%, var(--bg) 100%); }
+  .kicker { color: var(--gold); text-transform: uppercase; font-weight: 600; font-size: 16px; letter-spacing: 0.12em; margin: 0 0 10px; }
+  h1 { font-size: clamp(48px, 8vw, 84px); line-height: 0.98; margin: 0 0 18px; font-weight: 700; }
+  .intro { font-size: 20px; color: #cdd4da; max-width: 720px; margin: 0 0 30px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; text-decoration: none; text-transform: uppercase; font-weight: 600;
+         font-size: 17px; letter-spacing: 0.06em; padding: 11px 20px; border-radius: 8px; }
+  .btn.primary { background: var(--gold); color: #0f1215; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn.ghost:hover { border-color: var(--muted); }
+
+  /* Sections */
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 60px; }
+  h2 { font-size: 40px; margin: 0 0 6px; line-height: 1.1; }
+  .lede { color: var(--muted); font-size: 18px; margin: 0 0 32px; max-width: 760px; }
+  h3 { font-size: 24px; margin: 0 0 6px; line-height: 1.2; }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .project { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .project.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; }
+  .project .thumb { background: var(--panel); aspect-ratio: 3 / 2; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .project.featured .thumb { border-bottom: none; border-right: 1px solid var(--line); aspect-ratio: auto; }
+  .project .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .project .body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .tag { text-transform: uppercase; letter-spacing: 0.1em; font-size: 14px; font-weight: 600; color: var(--gold); }
+  .project p { margin: 0; color: #cdd4da; font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .chip { font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+  .links { display: flex; gap: 18px; margin-top: auto; padding-top: 8px; font-weight: 500; font-size: 15px; }
+  .project.soon { background: var(--panel-2); border-style: dashed; }
+  .project.soon .tag { color: var(--muted); }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { padding: 0 0 22px 20px; border-left: 2px solid var(--line); position: relative; }
+  .timeline li::before { content: ""; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+  .timeline .when { font-size: 13px; color: var(--muted); }
+  .timeline h3 { font-size: 21px; margin: 2px 0 4px; }
+  .timeline p { margin: 0; color: #cdd4da; font-size: 15px; }
+  .side h3 { font-size: 21px; margin: 0 0 10px; }
+  .side ul { margin: 0 0 26px; padding-left: 18px; color: #cdd4da; font-size: 15px; }
+  .side li { margin-bottom: 6px; }
+  .side li::marker { color: var(--gold); }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skills .chip { font-size: 14px; color: var(--text); background: var(--panel); }
+
+  /* Contact */
+  .contact-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  footer { padding: 32px 0 56px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 820px) {
+    .projects, .about-grid { grid-template-columns: 1fr; }
+    .project.featured { grid-template-columns: 1fr; }
+    .project.featured .thumb { border-right: none; border-bottom: 1px solid var(--line); aspect-ratio: 3 / 2; }
+    .topbar nav { display: none; }
+    .hero { padding: 56px 0 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#">Reece Smith</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Football analyst · Opposition &amp; data analysis</p>
+    <h1>Reece Smith</h1>
+    <p class="intro">I turn match data and video into clear, practical insight for coaches: how an opponent plays, where they are vulnerable, and what to do about it.</p>
+    <div class="btns">
+      <a class="btn primary" href="#work">View my work</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Work</h2>
+    <p class="lede">Projects combining performance analysis, data and code. Each one includes the full write-up and the code behind it.</p>
+
+    <div class="projects">
+
+      <article class="project featured">
+        <div class="thumb">
+          <img src="https://reecesmithanalysis.github.io/spurs-opposition-report/pass_network.png" alt="Tottenham Hotspur pass network">
+        </div>
+        <div class="body">
+          <span class="tag">Opposition report</span>
+          <h3>Tottenham Hotspur: pre-match pack</h3>
+          <p>A full opposition report on Pochettino's Spurs (Premier League 2015/16), built from event data. Covers build-up shape, pressing intensity against the whole league, transitions, set pieces and key player threats, ending in a game plan for the coaching staff.</p>
+          <p><strong>Headline finding:</strong> the 3rd most intense press in the league, but set up as a wide mid-block trap, with only 19% of pressures in the attacking third.</p>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">pandas</span><span class="chip">mplsoccer</span><span class="chip">StatsBomb data</span><span class="chip">PPDA</span><span class="chip">xG / xA</span>
+          </div>
+          <div class="links">
+            <a href="https://reecesmithanalysis.github.io/spurs-opposition-report/">Read the report</a>
+            <a href="https://github.com/reecesmithanalysis/spurs-opposition-report">View the code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project soon">
+        <div class="body">
+          <span class="tag">Coming soon · Case study</span>
+          <h3>Live analysis at Hemel Hempstead Town F.C.</h3>
+          <p>How I supported the coaching staff during a season as volunteer analyst: live match coding in Nacsport, opposition analysis and post-match reporting.</p>
+          <div class="chips"><span class="chip">Nacsport</span><span class="chip">Live coding</span><span class="chip">Opposition analysis</span></div>
+        </div>
+      </article>
+
+      <article class="project soon">
+        <div class="body">
+          <span class="tag">Coming soon · Tool</span>
+          <h3>Automated opposition report generator</h3>
+          <p>A Python tool that takes event data for any team and produces the standard opposition visuals in minutes, to save analysts hours each week.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Automation</span><span class="chip">Event data</span></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p class="lede">A performance analyst with a sports science background and a data qualification, who also builds his own analysis software.</p>
+
+    <div class="about-grid">
+      <div>
+        <ul class="timeline">
+          <li>
+            <span class="when">Ongoing</span>
+            <h3>Founder, FAST Sports Analytics</h3>
+            <p>Building an affordable analysis platform for clubs, including match analysis, a video viewer and telestration tools, with computer vision (YOLOv8) for player detection.</p>
+          </li>
+          <li>
+            <span class="when">Feb 2025 – May 2026</span>
+            <h3>Volunteer Football Analyst, Hemel Hempstead Town F.C.</h3>
+            <p>Live match coding in Nacsport and opposition analysis for the coaching staff.</p>
+          </li>
+          <li>
+            <span class="when">Sept 2025 – present</span>
+            <h3>Training and Quality Specialist, Arvato</h3>
+            <p>Coaching and supporting customer service agents, and analysing call quality to improve performance.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="side">
+        <h3>Qualifications</h3>
+        <ul>
+          <li>MSc Football Science, Southampton Solent University (2022)</li>
+          <li>PFSA Level 1–3, Performance Analysis</li>
+          <li>Data and Business Insights apprenticeship, Distinction (2026)</li>
+        </ul>
+        <h3>Skills</h3>
+        <div class="skills">
+          <span class="chip">Opposition analysis</span>
+          <span class="chip">Live match coding</span>
+          <span class="chip">Nacsport</span>
+          <span class="chip">Python</span>
+          <span class="chip">pandas</span>
+          <span class="chip">mplsoccer</span>
+          <span class="chip">SQL</span>
+          <span class="chip">Excel</span>
+          <span class="chip">Event data</span>
+          <span class="chip">Computer vision</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="lede">Open to opposition analyst and football data analyst roles. Based in Slough, UK.</p>
+    <div class="contact-row">
+      <!-- EDIT: replace with your real email address -->
+      <a class="btn primary" href="mailto:rsmith310300@gmail">Email me</a>
+      <!-- EDIT: replace with your LinkedIn profile URL -->
+      <a class="btn ghost" href="https://www.linkedin.com/in/reece-smith-375bb9259/">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/reecesmithanalysis">GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Reece Smith</div>
+</footer>
+
+</body>
+</html>
